@@ -1,0 +1,2 @@
+experiment,setting,train_loss,val_loss,val_accuracy,lowest_val_loss,best_epoch,test_accuracy
+Base,Base model,0.0575,0.4041,0.8778,0.2929,3,0.8652

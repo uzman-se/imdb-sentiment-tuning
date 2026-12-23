@@ -6,9 +6,28 @@ accuracy, it is to see what each setting actually does.
 
 ## Dataset
 
-IMDB reviews from Keras (`tf.keras.datasets.imdb`).
-25,000 reviews for training and 25,000 for testing, labelled positive or negative.
-I keep the 10,000 most common words and turn each review into a 0/1 vector.
+IMDB reviews from Keras (`keras.datasets.imdb`).
+25,000 reviews for training and 25,000 for testing, labelled positive or negative,
+half of each. I keep the 10,000 most common words and turn each review into a
+0/1 vector (1 = the word is in the review).
+
+## Project layout
+
+```
+src/
+  data.py       load the reviews, decode them, turn them into 0/1 vectors
+  eda.py        label balance, review lengths, sample reviews, telling words
+  model.py      build_model() and train_model(), used by every experiment
+  results.py    collect, save and plot the results of each run
+
+01_pipeline_and_eda.ipynb          full process once with the base settings
+02_init_and_optimizer.ipynb        Xavier vs He, SGD vs Adam vs RMSprop
+03_loss_and_activation.ipynb       BCE vs MSE, ReLU vs Sigmoid vs Tanh
+04_learning_rate_and_depth.ipynb   0.1 / 0.01 / 0.001, 1 vs 3 hidden layers
+05_summary.ipynb                   all results in one table
+
+results/        plots and CSV files saved by the notebooks
+```
 
 ## Base model
 
@@ -19,28 +38,33 @@ I keep the 10,000 most common words and turn each review into a 0/1 vector.
 | Dense  | 16    | ReLU       |
 | Output | 1     | Sigmoid    |
 
-Adam, binary cross-entropy, batch size 512, 10 epochs, seed 42.
-
-## What I test
-
-| Setting        | Values                    |
-|----------------|---------------------------|
-| Initialization | Glorot (Xavier), He       |
-| Optimizer      | SGD, Adam, RMSprop        |
-| Loss           | Binary cross-entropy, MSE |
-| Activation     | ReLU, Sigmoid, Tanh       |
-| Learning rate  | 0.1, 0.01, 0.001          |
-| Depth          | 1 hidden layer vs 3       |
-
-Everything else stays the same in each run.
+Glorot (Xavier) init, Adam, binary cross-entropy, batch size 512, 10 epochs,
+20% of the training data for validation, seed 42. 160,305 parameters.
 
 ## Results
 
-Work in progress. Tables and plots will go in the `results/` folder.
+Validation accuracy after 10 epochs, and the epoch where validation loss was lowest.
+
+| Setting        | Values tested             | Val accuracy             | Best epoch   |
+|----------------|---------------------------|--------------------------|--------------|
+| Initialization | Glorot, He                | 87.78%, 87.88%           | 3, 2         |
+| Optimizer      | SGD, Adam, RMSprop        | 80.70%, 87.78%, 87.78%   | 10, 3, 3     |
+| Loss           | Binary cross-entropy, MSE | 87.78%, 88.08%           | 3, 3         |
+| Activation     | ReLU, Sigmoid, Tanh       | 87.78%, 89.28%, 87.54%   | 3, 10, 2     |
+| Learning rate  | 0.1, 0.01, 0.001 (RMSprop)| 87.62%, 87.68%, 87.78%   | 2, 3, 3      |
+| Depth          | 1 vs 3 hidden layers      | 88.38%, 87.64%           | 5, 2         |
+
+What I noticed:
+- Overfitting is the biggest effect. Most runs are at their best around epoch 2 or 3.
+- Sigmoid and the 1 layer model look best at epoch 10 mainly because they learn
+  slower and haven't overfit yet.
+- Plain SGD is too slow for 10 epochs.
+- Weight init and loss function made very little difference for a network this small.
 
 ## Run it
 
     pip install -r requirements.txt
-    jupyter notebook imdb_sentiment_tuning.ipynb
+    jupyter notebook
 
-Also runs on Colab or Kaggle as is.
+Open the notebooks from the repo folder (they import from `src/`) and run them in
+order, 01 to 05. Every run takes a few seconds on a laptop CPU.

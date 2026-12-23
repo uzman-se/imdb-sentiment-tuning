@@ -1,0 +1,6 @@
+experiment,setting,train_loss,val_loss,val_accuracy,lowest_val_loss,best_epoch,test_accuracy
+Loss,binary_crossentropy,0.0575,0.4041,0.8778,0.2929,3,0.8652
+Loss,mse,0.0177,0.0939,0.8808,0.0868,3,0.8674
+Activation,relu,0.0575,0.4041,0.8778,0.2929,3,0.8652
+Activation,sigmoid,0.1633,0.2726,0.8928,0.2726,10,0.8838
+Activation,tanh,0.0483,0.4126,0.8754,0.2841,2,0.8625

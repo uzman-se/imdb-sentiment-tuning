@@ -1,0 +1,6 @@
+experiment,setting,train_loss,val_loss,val_accuracy,lowest_val_loss,best_epoch,test_accuracy
+Weight init,glorot_uniform,0.0575,0.4041,0.8778,0.2929,3,0.8652
+Weight init,he_uniform,0.0555,0.409,0.8788,0.2885,2,0.8646
+Optimizer,sgd,0.5048,0.4997,0.807,0.4997,10,0.8104
+Optimizer,adam,0.0575,0.4041,0.8778,0.2929,3,0.8652
+Optimizer,rmsprop,0.0885,0.3718,0.8778,0.2763,3,0.8688
