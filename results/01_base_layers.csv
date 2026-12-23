@@ -1,0 +1,4 @@
+layer,inputs,neurons,activation,weights,biases,parameters
+Hidden 1,10000,16,relu,160000,16,160016
+Hidden 2,16,16,relu,256,16,272
+Output,16,1,sigmoid,16,1,17

@@ -1,0 +1,4 @@
+optimizer,default_learning_rate,extra_numbers_stored,model_parameters
+sgd,0.01,2,160305
+adam,0.001,320612,160305
+rmsprop,0.001,160307,160305

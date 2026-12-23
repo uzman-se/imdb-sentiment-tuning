@@ -1,0 +1,7 @@
+layer,initializer,inputs,neurons,limit_formula,largest_start_weight
+1,glorot_uniform,10000,16,0.0245,0.0245
+2,glorot_uniform,16,16,0.433,0.4321
+3,glorot_uniform,16,1,0.5941,0.5851
+1,he_uniform,10000,16,0.0245,0.0245
+2,he_uniform,16,16,0.6124,0.6111
+3,glorot_uniform,16,1,0.5941,0.5851

@@ -1,0 +1,21 @@
+experiment,setting,epoch,train_loss,train_accuracy,val_loss,val_accuracy
+Weight init,glorot_uniform,1,0.5132,0.7899,0.3531,0.8742
+Weight init,glorot_uniform,2,0.2672,0.9072,0.2935,0.8808
+Weight init,glorot_uniform,3,0.1866,0.9358,0.2929,0.8832
+Weight init,glorot_uniform,4,0.1439,0.9542,0.3127,0.8798
+Weight init,glorot_uniform,5,0.1189,0.9629,0.3587,0.8722
+Weight init,glorot_uniform,6,0.1091,0.9656,0.3743,0.8732
+Weight init,glorot_uniform,7,0.1314,0.9481,0.4584,0.859
+Weight init,glorot_uniform,8,0.1556,0.9374,0.3756,0.8796
+Weight init,glorot_uniform,9,0.0718,0.9776,0.3899,0.878
+Weight init,glorot_uniform,10,0.0575,0.9858,0.4041,0.8778
+Weight init,he_uniform,1,0.4902,0.7912,0.3334,0.8762
+Weight init,he_uniform,2,0.2503,0.9132,0.2885,0.8836
+Weight init,he_uniform,3,0.1827,0.9391,0.2921,0.8832
+Weight init,he_uniform,4,0.1462,0.9535,0.3172,0.8774
+Weight init,he_uniform,5,0.1183,0.9629,0.3549,0.8742
+Weight init,he_uniform,6,0.1068,0.9664,0.3704,0.874
+Weight init,he_uniform,7,0.1266,0.9498,0.4345,0.8684
+Weight init,he_uniform,8,0.1651,0.9331,0.3737,0.8784
+Weight init,he_uniform,9,0.0734,0.9758,0.3929,0.878
+Weight init,he_uniform,10,0.0555,0.9857,0.409,0.8788
