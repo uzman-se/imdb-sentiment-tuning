@@ -1,0 +1,5 @@
+experiment,setting,train_loss,val_loss,val_accuracy,lowest_val_loss,best_epoch,test_accuracy,epochs_run
+Early stopping,Base model,0.1091,0.3743,0.8732,0.2929,3,0.8722,6
+Early stopping,Sigmoid only,0.1203,0.2807,0.891,0.2726,10,0.8838,13
+Early stopping,"All best, mse",0.0445,0.0818,0.8884,0.0817,29,0.8834,32
+Early stopping,"All best, binary_crossentropy",0.163,0.2731,0.8874,0.271,18,0.8855,21

@@ -1,0 +1,5 @@
+experiment,setting,train_loss,val_loss,val_accuracy,lowest_val_loss,best_epoch,test_accuracy
+Combined,Base model,0.0575,0.4041,0.8778,0.2929,3,0.8652
+Combined,Sigmoid only,0.1633,0.2726,0.8928,0.2726,10,0.8838
+Combined,"All best, mse",0.0847,0.0952,0.8794,0.0952,10,0.8771
+Combined,"All best, binary_crossentropy",0.2508,0.2912,0.8838,0.2912,10,0.8824

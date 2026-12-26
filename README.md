@@ -25,6 +25,7 @@ src/
 03_loss_and_activation.ipynb       BCE vs MSE, ReLU vs Sigmoid vs Tanh
 04_learning_rate_and_depth.ipynb   0.1 / 0.01 / 0.001, 1 vs 3 hidden layers
 05_summary.ipynb                   all results in one table
+06_best_settings_combined.ipynb    the best setting of each experiment in one model
 
 results/        plots and CSV files saved by the notebooks
 ```
@@ -61,10 +62,27 @@ What I noticed:
 - Plain SGD is too slow for 10 epochs.
 - Weight init and loss function made very little difference for a network this small.
 
+## Best settings combined
+
+Notebook 06 puts the winner of each experiment into one model: Glorot init, RMSprop,
+learning rate 0.001, sigmoid hidden activation, 1 hidden layer (MSE and BCE both tried).
+
+| Model                      | Test accuracy (10 epochs) | Test accuracy (early stopping) | Best epoch (early stopping) |
+|----------------------------|---------------------------|--------------------------------|-----------------------------|
+| Base model                 | 86.52%                    | 87.22%                         | 3                           |
+| Sigmoid only               | 88.38%                    | 88.38%                         | 10                          |
+| All best, MSE              | 87.71%                    | 88.34%                         | 29                          |
+| All best, BCE              | 88.24%                    | 88.55%                         | 18                          |
+
+- With the fixed 10 epochs the combined model is worse than sigmoid alone. All the winning
+  settings slow learning down, and together they slow it down too much, so it underfits.
+- With early stopping (up to 50 epochs, patience 3) it becomes the best model, but it needs 18 epochs.
+- The best settings don't simply add up: the number of epochs is part of every result.
+
 ## Run it
 
     pip install -r requirements.txt
     jupyter notebook
 
 Open the notebooks from the repo folder (they import from `src/`) and run them in
-order, 01 to 05. Every run takes a few seconds on a laptop CPU.
+order, 01 to 06. Every run takes a few seconds on a laptop CPU.
